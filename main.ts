@@ -54,8 +54,16 @@ function assertValidPngStructure(data: Buffer): { width: number; height: number 
       height = data.readUInt32BE(dataStart + 4);
       const bitDepth = data.readUInt8(dataStart + 8);
       const colorType = data.readUInt8(dataStart + 9);
+      const compressionMethod = data.readUInt8(dataStart + 10);
+      const filterMethod = data.readUInt8(dataStart + 11);
+      const interlaceMethod = data.readUInt8(dataStart + 12);
       if (bitDepth === 0 || (colorType !== 0 && colorType !== 2 && colorType !== 3 && colorType !== 4 && colorType !== 6)) {
         throw new Error(`Unsupported PNG format bitDepth=${bitDepth} colorType=${colorType}`);
+      }
+      if (compressionMethod !== 0 || filterMethod !== 0 || (interlaceMethod !== 0 && interlaceMethod !== 1)) {
+        throw new Error(
+          `Unsupported PNG encoding compression=${compressionMethod} filter=${filterMethod} interlace=${interlaceMethod}`
+        );
       }
       sawHeader = true;
     }
