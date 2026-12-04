@@ -62,6 +62,9 @@ function assertValidPngStructure(data: Buffer): { width: number; height: number 
 
     offset = dataEnd + 4;
     if (chunkType === 'IEND') {
+      if (chunkLen !== 0) {
+        throw new Error(`Invalid non-empty IEND chunk (${chunkLen} bytes)`);
+      }
       sawEnd = true;
       break;
     }
