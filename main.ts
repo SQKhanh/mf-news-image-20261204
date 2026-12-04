@@ -52,6 +52,11 @@ function assertValidPngStructure(data: Buffer): { width: number; height: number 
       }
       width = data.readUInt32BE(dataStart);
       height = data.readUInt32BE(dataStart + 4);
+      const bitDepth = data.readUInt8(dataStart + 8);
+      const colorType = data.readUInt8(dataStart + 9);
+      if (bitDepth === 0 || (colorType !== 0 && colorType !== 2 && colorType !== 3 && colorType !== 4 && colorType !== 6)) {
+        throw new Error(`Unsupported PNG format bitDepth=${bitDepth} colorType=${colorType}`);
+      }
       sawHeader = true;
     }
 
