@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261204/SQKhanh/mf-news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 [![reward](https://make.fun/badge/news-image-20261204/SQKhanh/mf-news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 
-An illustrated `1024x1024` world-news front page, Natural Earth `1:50m` Robinson-projection 16-pin atlas, Friday macro close ribbon, and 24-hour UTC chronology summarizing 32 verified dated dispatches from Friday, 4 December 2026 across 10 world sub-regions, served deterministically by `main.ts` for make.fun's `news-image-20261204` competition.
+An illustrated `1024x1024` world-news front page, Natural Earth `1:50m` Robinson-projection 16-pin atlas, Friday macro close ribbon, and 24-hour UTC chronology summarizing 24 verified dated dispatches from Friday, 4 December 2026 across 10 world sub-regions, served deterministically by `main.ts` for make.fun's `news-image-20261204` competition.
 
 ## Run it
 

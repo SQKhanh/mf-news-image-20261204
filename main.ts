@@ -67,6 +67,8 @@ function assertValidPngStructure(data: Buffer): { width: number; height: number 
         );
       }
       sawHeader = true;
+    } else if (chunkType === 'IHDR') {
+      throw new Error(`Duplicate IHDR chunk at offset ${offset}`);
     }
 
     if (chunkType === 'IDAT' && chunkLen > 0) {
