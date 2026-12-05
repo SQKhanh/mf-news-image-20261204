@@ -30,6 +30,7 @@ function assertValidPngStructure(data: Buffer): { width: number; height: number 
   let width = 0;
   let height = 0;
   let sawHeader = false;
+  let sawIdat = false;
   let sawEnd = false;
 
   while (offset + 12 <= data.length) {
@@ -68,6 +69,10 @@ function assertValidPngStructure(data: Buffer): { width: number; height: number 
       sawHeader = true;
     }
 
+    if (chunkType === 'IDAT' && chunkLen > 0) {
+      sawIdat = true;
+    }
+
     offset = dataEnd + 4;
     if (chunkType === 'IEND') {
       if (chunkLen !== 0) {
@@ -78,8 +83,8 @@ function assertValidPngStructure(data: Buffer): { width: number; height: number 
     }
   }
 
-  if (!sawHeader || !sawEnd || offset !== data.length) {
-    throw new Error('PNG stream is incomplete or has trailing bytes after IEND');
+  if (!sawHeader || !sawIdat || !sawEnd || offset !== data.length) {
+    throw new Error('PNG stream is incomplete, lacks IDAT pixels, or has trailing bytes after IEND');
   }
   if (width < 1 || height < 1 || width > MAX_DIMENSION || height > MAX_DIMENSION) {
     throw new Error(`PNG dimensions ${width}x${height} exceed ${MAX_DIMENSION}x${MAX_DIMENSION}`);
